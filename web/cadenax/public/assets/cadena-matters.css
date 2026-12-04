@@ -1,0 +1,15 @@
+/* Cadena Matters additions to CadenaX's page (see /cadenax/PATCHES.md). Kept out of the CadenaX files so they stay diffable. */
+
+/* Links to the React pages under /m/ (Trust, Clients, Invoices, Finance, Setup), beside CadenaX's menus. */
+#cm-links{display:flex;align-items:center;gap:14px;height:100%;flex:none;margin-right:12px}
+#cm-links a{color:var(--hdr-muted);text-decoration:none;font-weight:500;white-space:nowrap}
+#cm-links a:hover{color:var(--hdr-ink)}
+@media (max-width:1200px){#cm-links{gap:8px}}
+
+/* Desktop-only controls: the floating timer widget, activity tracking, pop-out windows and the updater have no web version. */
+#widgetBtn,#trk,#popBtn,#upd{display:none !important}
+/* Menu entries whose pages need the desktop (local OneDrive folder, activity tracker) or are not ported yet (policies, structure diagrams). */
+#nav-activity,#nav-suggestions,#nav-library,#nav-structures,#nav-policies{display:none !important}
+
+/* The timesheet side panel had "Local folder" and "SharePoint" side by side; both now open SharePoint. */
+#p-links .lbtn.loc { display: none; }

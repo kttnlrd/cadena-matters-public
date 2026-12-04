@@ -1,0 +1,263 @@
+/* Cadena Matters look: the CadenaX theme (CadenaX-src/src/shared.css), ported variable for variable.
+   Fonts are loaded from index.html (Google Fonts, as CadenaX does): Montserrat 300/500 for headings, DM Sans for body.
+   <html data-theme="dark|light"> picks the palette (lib/theme.ts; an inline script in index.html sets it before first paint).
+   Each theme declares its own color-scheme with "only" so Chrome's force-dark never inverts it.
+   Contrast rule: text on a block always uses that block's own -ink colour. */
+
+:root {
+  --font: 'DM Sans', 'Segoe UI', system-ui, sans-serif; --hfont: Montserrat, 'Segoe UI', sans-serif; --hweight: 500;
+  --radius: 6px; --btn-r: var(--radius); --bw: 1px; --gap: 10px; --blk-r: 4px;
+}
+:root, [data-theme='dark'] {
+  color-scheme: only dark;
+  --bg: #1c2427; --card: #262f32; --side: #262f32; --hdr: #1c2427; --hdr-ink: #f1f5f6; --hdr-muted: #b6c4c7;
+  --ink: #eef3f4; --muted: #b6c4c7; --frame: #3d4b4e; --field: #7f9296; --line: #374447; --line2: #2e393c;
+  --accent: #5fbf9b; --accent-ink: #0a1214; --accent-hi: #ffffff; --accent-soft: #2a3d3a; --link: #5fbf9b; --today: #5fbf9b; --today-col: rgba(95, 191, 155, .06);
+  --post-bg: transparent; --post-bd: #5fbf9b; --post-ink: #5fbf9b;
+  --posted-bg: #eaf8f2; --posted-bd: #5fbf9b; --posted-ink: #0a1214;
+  --draft-bg: #475557; --draft-bd: #b6c4c7; --draft-ink: #ffffff;
+  --pend-bg: #b7d3cb; --pend-bd: #16695b; --pend-ink: #0a1214;
+  --local-bg: transparent; --local-bd: #8fa6aa; --local-ink: #dfe8ea;
+  --ok: #0a1214; --ok-bg: #5fbf9b; --err: #ffffff; --err-bg: #b3261e; --now: #ff7a59;
+  /* app extras (not in CadenaX): tinted notices and chip colours that CadenaX does not have */
+  --danger: #ff8f86; --danger-bg: #3b2523; --danger-bd: #6b2b27;
+  --warn: #ffb36b; --warn-bg: #3a2f1e; --warn-bd: #6a5326;
+  --good: #5fbf9b; --amber: #f79009; --orange: #e04f16;
+  --shadow: rgba(0, 0, 0, .28);
+}
+[data-theme='light'] {
+  color-scheme: only light;
+  --bg: #edf1f1; --card: #ffffff; --side: #ffffff; --hdr: #edf1f1; --hdr-ink: #152024; --hdr-muted: #4d5d61;
+  --ink: #152024; --muted: #55656a; --frame: #c5cfd1; --field: #788a8e; --line: #d5dddf; --line2: #e6ebec;
+  --accent: #17755c; --accent-ink: #ffffff; --accent-hi: #0e5744; --accent-soft: #deefe9; --link: #17755c; --today: #17755c; --today-col: rgba(23, 117, 92, .06);
+  --post-bg: transparent; --post-bd: #17755c; --post-ink: #17755c;
+  --posted-bg: #bfe5d6; --posted-bd: #17755c; --posted-ink: #0a1f1a;
+  --draft-bg: #e3e8e9; --draft-bd: #5f6f73; --draft-ink: #152024;
+  --pend-bg: #e2f1ec; --pend-bd: #2f8068; --pend-ink: #0a1f1a;
+  --local-bg: transparent; --local-bd: #6f8085; --local-ink: #2b3a3e;
+  --ok: #ffffff; --ok-bg: #17755c; --err: #ffffff; --err-bg: #b3261e; --now: #b83a14;
+  --danger: #b3261e; --danger-bg: #fef3f2; --danger-bd: #fecdca;
+  --warn: #b54708; --warn-bg: #fffaeb; --warn-bd: #fedf89;
+  --good: #17755c; --amber: #f79009; --orange: #e04f16;
+  --shadow: rgba(0, 0, 0, .28);
+}
+/* Printing (the invoice's Print / Save as PDF) is always black on white: force the light palette whatever the theme. */
+@media print {
+  :root, :root[data-theme='dark'], :root[data-theme='light'] {
+    color-scheme: only light;
+    --bg: #ffffff; --card: #ffffff; --side: #ffffff; --hdr: #ffffff; --hdr-ink: #000000; --hdr-muted: #4d5d61;
+    --ink: #000000; --muted: #55656a; --frame: #c5cfd1; --field: #788a8e; --line: #d5dddf; --line2: #e6ebec;
+    --accent: #17755c; --accent-ink: #ffffff; --accent-soft: #deefe9; --link: #17755c;
+    --danger: #b3261e; --danger-bg: #fef3f2; --danger-bd: #fecdca;
+    --warn: #b54708; --warn-bg: #fffaeb; --warn-bd: #fedf89; --good: #17755c;
+  }
+}
+
+/* Names the existing screens use, mapped onto the CadenaX variables so they pick up the theme unchanged. */
+:root {
+  --fg: var(--ink);
+  --panel: var(--card);
+  --accent-fg: var(--accent-ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; background: var(--bg); }
+body { margin: 0; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font: 300 22px/1.2 var(--hfont); letter-spacing: .01em; margin: 0 0 12px; }
+h2 { font: var(--hweight) 15px/1.2 var(--hfont); margin: 0 0 8px; }
+h3 { font-size: 12px; margin: 12px 0 6px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+::placeholder { color: var(--muted); opacity: 1; }
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ---------- header ---------- */
+header.app {
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 14px 0 18px; height: 58px;
+  background: var(--hdr); color: var(--hdr-ink); border-bottom: var(--bw) solid var(--frame);
+  position: sticky; top: 0; z-index: 10;
+}
+header.app .brand { display: flex; align-items: center; gap: 12px; flex: none; margin-right: 24px; font: var(--hweight) 16px/1 var(--hfont); letter-spacing: .01em; }
+#pmark { display: block; width: 32px; height: 32px; overflow: visible; animation: cm-breathe 2.6s ease-in-out 1.8s infinite; transform-origin: center; }
+#pmark path { opacity: 0; transform-box: fill-box; transform-origin: center; animation: cm-face .9s cubic-bezier(.2,.7,.1,1) forwards; }
+@keyframes cm-face { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes cm-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@media (prefers-reduced-motion: reduce) { #pmark, #pmark path { animation: none; opacity: 1; } }
+@media (max-width: 920px) { header.app .brand span { display: none; } header.app .brand { margin-right: 8px; } }
+header.app nav.topmenu { display: flex; align-items: center; gap: 18px; height: 100%; flex: none; margin-right: 12px; }
+header.app > nav.topmenu:last-child { gap: 0; margin-right: 0; }
+.menu { position: relative; height: 100%; display: flex; align-items: center; flex: none; }
+.menu-btn {
+  display: inline-flex; align-items: center; height: 100%; padding: 0 2px; position: relative; white-space: nowrap;
+  min-height: 0; border: 0; border-radius: 0; background: none; font-weight: 500; color: var(--hdr-muted);
+}
+.menu-btn:hover, .menu-btn[aria-expanded='true'] { background: none; color: var(--hdr-ink); }
+.menu-btn.active { background: none; color: var(--hdr-ink); }
+.menu-btn.active::after {
+  content: ''; position: absolute; left: calc(50% - 6px); bottom: 6px; width: 12px; height: 7px; background: var(--accent);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.menu-btn .caret {
+  display: inline-block; flex: none; margin-left: 5px; width: 7px; height: 5px; background: currentColor; font-size: 0; color: inherit;
+  clip-path: polygon(0 0, 100% 0, 50% 100%); opacity: .7; transition: transform .2s;
+}
+.menu-btn[aria-expanded='true'] .caret { transform: rotate(180deg); }
+/* the setup gear: a 30px round icon button like CadenaX's header icons */
+.menu-btn.icon { width: 30px; height: 30px; padding: 0; justify-content: center; border-radius: 50%; font-size: 16px; }
+.menu-btn.icon:hover, .menu-btn.icon[aria-expanded='true'] { background: var(--accent-soft); }
+.menu-btn.icon::after { display: none; }
+.menu-btn.icon .caret { display: none; }
+.menu-list {
+  position: absolute; top: calc(100% - 4px); left: -13px; z-index: 900; min-width: 210px;
+  display: flex; flex-direction: column; padding: 4px;
+  background: var(--card); border: 1px solid var(--frame); border-radius: var(--radius);
+  box-shadow: 0 8px 28px var(--shadow);
+}
+header.app > nav.topmenu:last-child .menu-list { left: auto; right: 0; top: calc(100% + 6px); }
+.menu-list a { display: block; padding: 7px 10px; border-radius: 4px; color: var(--ink); font-weight: 500; white-space: nowrap; }
+.menu-list a:hover, .menu-list a:focus-visible { background: var(--accent-soft); text-decoration: none; outline: none; }
+.menu-list a.current { color: var(--accent); font-weight: 700; }
+header.app .spacer { flex: 1; }
+header.app .who { color: var(--hdr-muted); font-size: 13px; margin: 0 4px; }
+header.app button.link { color: var(--hdr-muted); font-weight: 500; }
+header.app button.link:hover { color: var(--hdr-ink); background: none; }
+/* header icon buttons: 30px circles, the icon drawn in currentColor */
+.hic {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; min-height: 0; padding: 0;
+  background: none; border: 0; border-radius: 50%; color: var(--hdr-muted); cursor: pointer;
+}
+.hic:hover { color: var(--hdr-ink); background: var(--accent-soft); }
+.hic svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- layout, panels ---------- */
+main { max-width: 1200px; margin: 0 auto; padding: var(--gap) 16px 16px; }
+.panel { background: var(--card); border: var(--bw) solid var(--frame); border-radius: 8px; padding: 14px 16px; margin-bottom: var(--gap); }
+
+/* ---------- buttons: one shape everywhere (CadenaX .btn). Rounded, 13px medium text, soft tint on hover; primary is filled;
+   .warn is outlined in the accent and fills on hover (a step that posts, voids or transfers money). ---------- */
+button, .btn {
+  font: inherit; font-size: 13px; font-weight: 500; letter-spacing: .01em; cursor: pointer;
+  min-height: 30px; padding: 0 14px; border-radius: var(--btn-r); line-height: 1.2;
+  border: var(--bw) solid var(--frame); background: var(--card); color: var(--ink);
+  transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; vertical-align: middle; text-decoration: none; white-space: nowrap; }
+.btn:hover { text-decoration: none; }
+:where(button:not(:disabled):hover, .btn:not(:disabled):hover) { background: var(--accent-soft); border-color: var(--accent); }
+:where(button:not(:disabled):active, .btn:not(:disabled):active) { transform: translateY(1px); }
+/* Icon / arrow buttons: compact */
+button.sq, button.icon { min-width: 30px; padding: 0 6px; text-align: center; }
+button.primary, .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.primary:not(:disabled):hover, .btn.primary:not(:disabled):hover { background: var(--accent-hi); border-color: var(--accent-hi); color: var(--accent-ink); }
+[data-theme='light'] button.primary:not(:disabled):hover, [data-theme='light'] .btn.primary:not(:disabled):hover { color: #ffffff; }
+button.warn, .btn.warn { background: transparent; border-color: var(--post-bd); color: var(--post-ink); }
+button.warn:not(:disabled):hover, .btn.warn:not(:disabled):hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.danger { color: var(--danger); }
+button.link { border: 0; background: none; padding: 0 4px; min-height: 0; color: var(--link); font-weight: 600; }
+button.link:not(:disabled):hover { background: none; text-decoration: underline; }
+button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+button.sm, .btn.sm, .btn-sm { min-height: 26px; padding: 0 10px; font-size: 12px; }
+
+/* ---------- inputs ---------- */
+input, select, textarea {
+  font: inherit; min-height: 30px; padding: 5px 9px; color: var(--ink);
+  border: var(--bw) solid var(--field); border-radius: var(--radius); background: transparent; max-width: 100%;
+}
+select option { background: var(--card); color: var(--ink); }
+input[type='checkbox'] { padding: 0; min-height: 0; width: 15px; height: 15px; accent-color: var(--accent); }
+textarea { width: 100%; min-height: 60px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+label.inline { flex-direction: row; align-items: center; gap: 6px; font-size: 14px; color: var(--ink); font-weight: 400; }
+label input, label select, label textarea { font-size: 14px; color: var(--ink); font-weight: 400; }
+
+.row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.row.center { align-items: center; }
+.grow { flex: 1; min-width: 160px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+
+/* ---------- tables ---------- */
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.reversed td { color: var(--muted); text-decoration: line-through; }
+tr.total td { font-weight: 600; border-top: 2px solid var(--line); }
+
+/* ---------- tabs ---------- */
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 5px 12px; color: var(--muted); }
+.tabs button:hover { background: var(--accent-soft); }
+.tabs button.active { border-bottom-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+/* ---------- notices, status pills ---------- */
+.error { background: var(--danger-bg); border: 1px solid var(--danger-bd); color: var(--danger); padding: 7px 10px; border-radius: var(--radius); margin: 8px 0; }
+.notice { background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); padding: 7px 10px; border-radius: var(--radius); margin: 8px 0; }
+.muted { color: var(--muted); }
+.ok { color: var(--good); }
+.bad { color: var(--danger); }
+/* status pills as CadenaX .pill: Draft = dotted border, italic; Posted = bold, solid; billed = pending look; void = error; written off = dashed */
+.badge { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: var(--radius); white-space: nowrap; border: 1px solid var(--frame); background: var(--card); color: var(--ink); }
+.badge.draft { background: var(--draft-bg); color: var(--draft-ink); border: 2px dotted var(--draft-bd); font-style: italic; }
+.badge.posted, .badge.open { background: var(--posted-bg); color: var(--posted-ink); border-color: var(--posted-bd); font-weight: 700; }
+.badge.billed, .badge.closed { background: var(--pend-bg); color: var(--pend-ink); border-color: var(--pend-bd); }
+.badge.on_hold { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
+.badge.written_off { background: transparent; color: var(--ink); border: 1px dashed var(--local-bd); }
+.badge.void { background: var(--err-bg); color: var(--err); border-color: var(--err-bg); text-decoration: line-through; }
+
+.timer { display: flex; align-items: center; gap: 6px; }
+.timer .clock { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 64px; }
+.timer select, .timer input { width: 160px; }
+
+.bar { height: 6px; background: var(--line2); border-radius: 3px; overflow: hidden; margin: 4px 0; }
+.bar > span { display: block; height: 100%; background: var(--accent); }
+.bar.over > span { background: var(--danger); }
+.stats { display: flex; gap: 28px; flex-wrap: wrap; }
+.stats div b { display: block; font: var(--hweight) 18px/1.2 var(--hfont); font-variant-numeric: tabular-nums; }
+.stats div span { font-size: 12px; color: var(--muted); }
+
+.center-page { max-width: 420px; margin: 18vh auto; text-align: center; }
+.center-page form, .center-page button { margin: 0 auto; }
+.day { margin-bottom: 14px; }
+.day h3 { display: flex; justify-content: space-between; }
+
+form.login { display: flex; flex-direction: column; gap: 10px; width: 280px; }
+form.login label { display: flex; flex-direction: column; gap: 4px; }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: var(--accent-soft); }
+td.desc-cell input { width: 100%; }
+.amt-input { width: 100px; text-align: right; }
+.preview-after { font-weight: 600; }
+
+.tax-invoice { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 28px 32px; margin-bottom: 14px; position: relative; }
+.tax-invoice .ti-head { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+.tax-invoice .ti-firm { font-size: 18px; font-weight: 700; }
+.tax-invoice .ti-title { font-size: 20px; font-weight: 700; text-align: right; }
+.tax-invoice .ti-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.tax-invoice .ti-totals { margin-left: auto; width: 280px; margin-top: 10px; }
+.tax-invoice .ti-totals div { display: flex; justify-content: space-between; padding: 2px 0; }
+.tax-invoice .ti-totals .grand { font-weight: 700; border-top: 2px solid var(--ink); margin-top: 4px; padding-top: 4px; }
+/* the VOID stamp is a deliberate fixed red in both themes */
+.tax-invoice .void-mark { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%) rotate(-18deg);
+  font-size: 96px; font-weight: 800; color: rgba(180, 35, 24, 0.25); border: 8px solid rgba(180, 35, 24, 0.25);
+  padding: 0 30px; pointer-events: none; }
+.tax-invoice tr.comment td { font-style: italic; color: var(--muted); }
+
+@media print {
+  header.app, .no-print, .tabs { display: none !important; }
+  body, :root { background: #fff !important; color: #000 !important; }
+  main { max-width: none; padding: 0; }
+  .tax-invoice { border: 0; padding: 0; margin: 0; background: #fff; color: #000; }
+  .panel:not(.print-panel) { display: none; }
+}
+
+/* links from the /m/ pages back to the CadenaX screens at "/" */
+header.app a.brand { color: inherit; text-decoration: none; }
+header.app a.cx-link { color: var(--hdr-ink, inherit); text-decoration: none; padding: 0 10px; font-size: 13px; white-space: nowrap; opacity: .85; }
+header.app a.cx-link:hover { opacity: 1; text-decoration: underline; }
+@media (max-width: 1100px) { header.app a.cx-link { display: none; } }

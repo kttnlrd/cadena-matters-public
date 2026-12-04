@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/m", "destination": "/m/index.html" },
+    { "source": "/m/:path((?!.*\.).*)", "destination": "/m/index.html" }
+  ]
+}

@@ -1,0 +1,29 @@
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: var(--accent-soft); }
+.btn-sm, button.sm { padding: 2px 8px; font-size: 13px; }
+.badge.void { background: var(--err-bg); color: var(--err); }
+tr.total td { font-weight: 600; border-top: 2px solid var(--line); }
+td.desc-cell input { width: 100%; }
+.amt-input { width: 100px; text-align: right; }
+.preview-after { font-weight: 600; }
+
+.tax-invoice { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 28px 32px; margin-bottom: 14px; position: relative; }
+.tax-invoice .ti-head { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+.tax-invoice .ti-firm { font-size: 18px; font-weight: 700; }
+.tax-invoice .ti-title { font-size: 20px; font-weight: 700; text-align: right; }
+.tax-invoice .ti-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.tax-invoice .ti-totals { margin-left: auto; width: 280px; margin-top: 10px; }
+.tax-invoice .ti-totals div { display: flex; justify-content: space-between; padding: 2px 0; }
+.tax-invoice .ti-totals .grand { font-weight: 700; border-top: 2px solid var(--fg); margin-top: 4px; padding-top: 4px; }
+.tax-invoice .void-mark { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%) rotate(-18deg);
+  font-size: 96px; font-weight: 800; color: rgba(180, 35, 24, 0.25); border: 8px solid rgba(180, 35, 24, 0.25);
+  padding: 0 30px; pointer-events: none; }
+.tax-invoice tr.comment td { font-style: italic; color: var(--muted); }
+
+@media print {
+  header.app, .no-print, .tabs { display: none !important; }
+  body, :root { background: #fff !important; }
+  main { max-width: none; padding: 0; }
+  .tax-invoice { border: 0; padding: 0; margin: 0; }
+  .panel:not(.print-panel) { display: none; }
+}

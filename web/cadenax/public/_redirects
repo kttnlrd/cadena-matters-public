@@ -1,0 +1,3 @@
+# Cloudflare Pages: every /m/ address serves the React app (m/index.html). "/m/index.html" as the target is
+# refused as a loop on Pages, so the target is the directory.
+/m/*  /m/  200

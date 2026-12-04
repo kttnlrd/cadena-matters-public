@@ -1,0 +1,9 @@
+.setup-grid input[type='number'], .setup-grid input[type='text'] { width: 100%; }
+.setup-narrow { max-width: 110px; }
+.perm-grid td, .perm-grid th { vertical-align: middle; }
+.perm-grid select { font-size: 13px; padding: 2px 4px; }
+.perm-grid select.is-default { color: var(--muted); }
+.perm-grid tr.dirty td { background: var(--warn-bg); }
+.btn-sm { padding: 2px 8px; font-size: 13px; }
+.confirm-inline { display: inline-flex; gap: 6px; align-items: center; }
+.confirm-inline span { color: var(--danger); font-size: 13px; }
